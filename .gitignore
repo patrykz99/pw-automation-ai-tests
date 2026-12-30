@@ -4,3 +4,20 @@ node_modules/
 test-results/
 playwright-report/
 blob-report/
+
+# Playwright
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+
+#AI
+.claude/settings.local.json
+
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# Installed AI skills (reproducible from skills-lock.json)
+.agents/
+.claude/skills/

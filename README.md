@@ -6,10 +6,12 @@ The project is built step by step: every step lives on its own branch and is mer
 
 ## What is tested
 
-| Domain | Demo app | Scope |
-| --- | --- | --- |
-| E-commerce | [Automation Exercise](https://automationexercise.com) | login, cart, checkout and payment totals, form validation, product search, REST API |
-| Banking | [ParaBank](https://parabank.parasoft.com) | money transfers verified through UI and REST API, transaction history, server error handling |
+
+| Domain     | Demo app                                              | Scope                                                                                        |
+| ---------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| E-commerce | [Automation Exercise](https://automationexercise.com) | login, cart, checkout and payment totals, form validation, product search, REST API          |
+| Banking    | [ParaBank](https://parabank.parasoft.com)             | money transfers verified through UI and REST API, transaction history, server error handling |
+
 
 Test cases are derived from written requirements kept in [`specs/`](specs/).
 
@@ -34,18 +36,20 @@ Test cases are derived from written requirements kept in [`specs/`](specs/).
 
 ## Roadmap
 
-| Step | Branch | Status |
-| --- | --- | --- |
-| 1 | `feat/01-setup-ai-tools` | ⬜ Playwright project, Claude Code and Codex config, MCP, skills, plugins |
-| 2 | `docs/02-ai-rules` | ⬜ `AGENTS.md`, `CLAUDE.md`, demo specs |
-| 3 | `test/03-login` | ⬜ Login tests |
-| 4 | `refactor/04-page-objects` | ⬜ Page Objects and fixtures |
-| 5 | `test/05-auth-data` | ⬜ Shop API client, per-worker accounts, data factories |
-| 6 | `test/06-checkout` | ⬜ Cart, checkout and payment tests |
-| 7 | `test/07-bank-transfer` | ⬜ Bank API client, hybrid transfer tests |
-| 8 | `chore/08-ai-agents` | ⬜ Test writer and reviewer agents |
-| 9 | `chore/09-skills-plugin` | ⬜ Custom skills, hooks, team plugin |
-| 10 | `ci/10-github-actions` | ⬜ CI: tests, AI config check, burn-in |
+
+| Step | Branch                     | Status                                                                   |
+| ---- | -------------------------- | ------------------------------------------------------------------------ |
+| 1    | `feat/01-setup-ai-tools`   | ⬜ Playwright project, Claude Code and Codex config, MCP, skills, plugins |
+| 2    | `docs/02-ai-rules`         | ⬜ `AGENTS.md`, `CLAUDE.md`, demo specs                                   |
+| 3    | `test/03-login`            | ⬜ Login tests                                                            |
+| 4    | `refactor/04-page-objects` | ⬜ Page Objects and fixtures                                              |
+| 5    | `test/05-auth-data`        | ⬜ Shop API client, per-worker accounts, data factories                   |
+| 6    | `test/06-checkout`         | ⬜ Cart, checkout and payment tests                                       |
+| 7    | `test/07-bank-transfer`    | ⬜ Bank API client, hybrid transfer tests                                 |
+| 8    | `chore/08-ai-agents`       | ⬜ Test writer and reviewer agents                                        |
+| 9    | `chore/09-skills-plugin`   | ⬜ Custom skills, hooks, team plugin                                      |
+| 10   | `ci/10-github-actions`     | ⬜ CI: tests, AI config check, burn-in                                    |
+
 
 Change ⬜ to ✅ when a step's pull request is merged.
 
@@ -68,15 +72,31 @@ pw-ai-tests/
 
 ## Getting started
 
-> Available after step 1 is merged.
+### Prerequisites
+
+- Node.js (LTS) and npm
+- An Anthropic API key for Claude Code
+- A GitHub Personal Access Token exported as `GITHUB_PAT` (used by the GitHub MCP server in Claude Code and Codex; the token itself is never committed)
+
+### Installation
 
 ```bash
 npm ci
 npx playwright install chromium
-cp .env.example .env    # bank credentials; shop accounts are created automatically
+cp .env.example .env    # fill in URLs and credentials for the apps under test
+npx skills install      # installs AI skills pinned in skills-lock.json
 npx playwright test
 npx playwright show-report
 ```
+
+### AI tooling setup
+
+The repository keeps its AI configuration in version control:
+
+- `.claude/settings.json` — shared Claude Code permissions and enabled plugins (`commit-commands`, `pr-review-toolkit`)
+- `.codex/config.toml` — Codex sandbox and MCP server config (GitHub MCP reads the token from the `GITHUB_PAT` environment variable)
+- `.mcp.json` — Playwright and GitHub MCP servers for Claude Code
+- `skills-lock.json` — pinned versions of the AI skills used in this project. The skill files themselves are installed locally (`npx skills install`) and are not committed.
 
 ## Commit convention
 
