@@ -17,3 +17,7 @@ blob-report/
 
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+
+# Installed AI skills (reproducible from skills-lock.json)
+.agents/
+.claude/skills/
